@@ -22,11 +22,8 @@ export const EYES: Record<JobId, EyeShape[]> = {
     { x: 270.9, y: 227.7, rx: 20.5, ry: 31.8 },
     { x: 364.8, y: 228, rx: 20, ry: 32 },
   ],
-  // The supplied picture shows no eyes behind the sunglasses. These are drawn in CSS.
-  captions: [
-    { x: 216, y: 256, rx: 15, ry: 21, lens: { x: 216, y: 256, rx: 50, ry: 36 } },
-    { x: 367, y: 256, rx: 15, ry: 21, lens: { x: 367, y: 256, rx: 54, ry: 36 } },
-  ],
+  // Wears dark sunglasses, so no eyes show.
+  captions: [],
   sound: [
     { x: 242.8, y: 346.3, rx: 20, ry: 31.6 },
     { x: 352.8, y: 347.5, rx: 21.6, ry: 32.2 },

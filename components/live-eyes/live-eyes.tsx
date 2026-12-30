@@ -21,7 +21,11 @@ type Props = { job: JobId; style?: CSSProperties };
 /** A character's eyes, laid over its picture. They blink, and look where the visitor points or taps. */
 export function LiveEyes({ job, style }: Props) {
   const ref = useRef<HTMLSpanElement>(null);
-  useEffect(() => bringToLife(ref.current!), []);
+  useEffect(() => {
+    if (ref.current) return bringToLife(ref.current);
+  }, [job]);
+
+  if (EYES[job].length === 0) return null;
 
   return (
     <span ref={ref} className={`eyes eyes-${job}`} style={style} aria-hidden="true">

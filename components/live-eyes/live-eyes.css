@@ -44,10 +44,3 @@
 .eyes-check .lid {
   background-image: url('/assets/team/eye/check.webp');
 }
-
-/* Seen through dark sunglasses. */
-.eyes-captions .lid {
-  border-radius: 50%;
-  background: radial-gradient(circle at 62% 26%, #fff 0 10%, #cdb2ea 24%, #8f6bb8 100%);
-  opacity: 0.8;
-}

@@ -40,7 +40,7 @@ A section never imports from another section, and `components/` and `lib/` never
 | Style preview drawings                                 | `components/style-art/`                                                              |
 | Order of the sections                                  | `app/page.tsx`                                                                       |
 
-**Assets:** the supplied characters (background removed, otherwise unaltered) are in `public/assets/team/`, one per job, with `six.webp` and `six-labelled.webp` cropped from the supplied group picture. The page shows the versions in `team/body/`, which have no eyes, and `components/live-eyes/` lays the eyes from `team/eye/` over them so that they blink and look at the pointer or the last tap. If you replace a character, redo its body and eye pictures and its numbers in `eye-shapes.ts`. Films and short silent loops are in `public/assets/work/`; each loop `c-name.mp4` has a still `c-name.webp`.
+**Assets:** the supplied characters (background removed, otherwise unaltered) are in `public/assets/team/`, one per job, with `six.webp` and `six-labelled.webp` cropped from the supplied group picture. The page shows the versions in `team/body/`, which have no eyes, and `components/live-eyes/` lays the eyes from `team/eye/` over them so that they blink and look at the pointer or the last tap. The captions character wears dark sunglasses and has no eyes. If you replace a character, redo its body and eye pictures and its numbers in `eye-shapes.ts`. Films and short silent loops are in `public/assets/work/`; each loop `c-name.mp4` has a still `c-name.webp`.
 
 **Divisions:** each one has its own link, such as `/#talking-head`. The YouTube styles are in the file but hidden; see `isHidden`.
 
