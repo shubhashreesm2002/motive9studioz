@@ -1,79 +1,62 @@
-import type { ReactNode } from 'react';
-import { Character } from '@/components/character';
-import { Still } from '@/components/clip';
-import { LoopClip } from '@/components/loop-clip';
-import type { JobId } from '@/lib/content/jobs';
-import type { ClipName } from '@/lib/content/films';
-import type { ArtKind, StylePreview } from '@/lib/content/styles';
-import './style-art.css';
+import type { ReactNode } from "react"
+import { Character } from "@/components/character"
+import { Still } from "@/components/clip"
+import type { Drawing, DrawingKind } from "@/lib/content/packs"
+import type { ClipName } from "@/lib/content/films"
+import type { JobId } from "@/lib/content/jobs"
+import { cn } from "@/lib/utils"
+import "./style-art.css"
 
-const TALENT: JobId[] = ['sound', 'captions', 'shot', 'pacing', 'direction', 'check'];
+const TALENT: JobId[] = [
+  "sound",
+  "captions",
+  "shot",
+  "pacing",
+  "direction",
+  "check",
+]
 const FOOTAGE: ClipName[] = [
-  'mango',
-  'kebabz',
-  'pineapple',
-  'strawberry',
-  'orange',
-  'cafffee',
-  'trio',
-  'blueberry',
-  'range',
-];
+  "mango",
+  "pineapple",
+  "orange",
+  "trio",
+  "range",
+  "kebabz",
+  "strawberry",
+]
 
-function Backdrop({
-  dark,
-  className = '',
-  colour,
-}: {
-  dark?: boolean;
-  className?: string;
-  colour?: string;
-}) {
-  return (
-    <i
-      className={`set${dark ? ' dk' : ''} ${className}`.trim()}
-      style={colour ? { '--c': colour } : undefined}
-    />
-  );
+function Backdrop({ dark, className }: { dark?: boolean; className?: string }) {
+  return <i className={cn("set", dark && "dk", className)} />
 }
 
 function StackedWords({ words }: { words: string[] }) {
   return (
     <span className="wds">
-      {words.map((word, i) => (
-        <b key={i} style={{ '--i': i }}>
-          {word}
-        </b>
+      {words.map((word) => (
+        <b key={word}>{word}</b>
       ))}
     </span>
-  );
+  )
 }
 
 type Ingredients = {
   /** The character in front of the camera. */
-  talent: ReactNode;
+  talent: ReactNode
   /** The product footage. */
-  clip: ClipName;
-};
+  clip: ClipName
+}
 
 /** Each style is real footage and character renders with the style drawn on top. */
-const DRAWINGS: Record<ArtKind, (ingredients: Ingredients) => ReactNode> = {
-  avatar: ({ talent, clip }) => (
-    <>
-      <Still clip={clip} />
-      <span className="corner">{talent}</span>
-      <StackedWords words={['word', 'by', 'word']} />
-    </>
-  ),
+const DRAWINGS: Record<DrawingKind, (ingredients: Ingredients) => ReactNode> = {
   product: ({ clip }) => (
     <>
-      <Still clip={clip} className="zoom" />
+      <Still clip={clip} />
       <span className="pillcap">Meet the new one</span>
     </>
   ),
   cgi: ({ clip }) => (
     <>
-      <Backdrop dark className="grid" />
+      <Backdrop dark className="gridded" />
       <b className="mega">
         MOVE
         <br />
@@ -126,33 +109,11 @@ const DRAWINGS: Record<ArtKind, (ingredients: Ingredients) => ReactNode> = {
       {talent}
     </>
   ),
-  glass: ({ talent }) => (
-    <>
-      <Backdrop />
-      {talent}
-      <span className="gl g1">
-        <b>Reach</b>
-        <i />
-        <i />
-      </span>
-      <span className="gl g2">
-        <b>Saved</b>
-        <i />
-      </span>
-    </>
-  ),
   stack: ({ talent }) => (
     <>
       <Backdrop />
       {talent}
-      <StackedWords words={['say', 'less', 'show', 'more']} />
-    </>
-  ),
-  glow: ({ talent }) => (
-    <>
-      <Backdrop dark />
-      {talent}
-      <b className="glow">keyword</b>
+      <StackedWords words={["say", "less", "show", "more"]} />
     </>
   ),
   serif: ({ clip }) => (
@@ -163,27 +124,6 @@ const DRAWINGS: Record<ArtKind, (ingredients: Ingredients) => ReactNode> = {
         <br />
         classic
       </b>
-    </>
-  ),
-  spot: ({ talent }) => (
-    <>
-      <Backdrop dark />
-      <i className="cone" />
-      {talent}
-      <b className="under">Watch this.</b>
-    </>
-  ),
-  split: ({ talent }) => (
-    <>
-      <span className="half paperb">
-        <svg viewBox="0 0 100 80">
-          <path d="M10 66H92M10 66V10M16 58 38 40l16 8 32-34" />
-        </svg>
-      </span>
-      <span className="half bot">
-        <Backdrop />
-        {talent}
-      </span>
     </>
   ),
   list: ({ talent }) => (
@@ -203,15 +143,6 @@ const DRAWINGS: Record<ArtKind, (ingredients: Ingredients) => ReactNode> = {
       </span>
     </>
   ),
-  pop: ({ talent, clip }) => (
-    <>
-      <Backdrop dark />
-      <span className="frame">
-        <Still clip={clip} />
-      </span>
-      {talent}
-    </>
-  ),
   react: ({ talent, clip }) => (
     <>
       <span className="half">
@@ -221,24 +152,6 @@ const DRAWINGS: Record<ArtKind, (ingredients: Ingredients) => ReactNode> = {
         <Backdrop />
         {talent}
       </span>
-    </>
-  ),
-  board: ({ talent, clip }) => (
-    <>
-      <i className="cork" />
-      <span className="pin p1">
-        <Still clip={clip} />
-      </span>
-      <span className="pin p2">{talent}</span>
-    </>
-  ),
-  wide: ({ clip }) => (
-    <>
-      <Still clip={clip} className="blur" />
-      <span className="wide">
-        <Still clip={clip} />
-      </span>
-      <span className="cap2">16:9 to 9:16</span>
     </>
   ),
   saas: ({ clip }) => (
@@ -257,39 +170,6 @@ const DRAWINGS: Record<ArtKind, (ingredients: Ingredients) => ReactNode> = {
       </span>
     </>
   ),
-  land: ({ clip }) => (
-    <>
-      <Still clip={clip} className="zoom" />
-      <i className="bars" />
-    </>
-  ),
-  news: ({ clip }) => (
-    <>
-      <Still clip={clip} />
-      <span className="news">
-        <b>JUST IN</b>New feature, explained
-      </span>
-    </>
-  ),
-  podcast: () => (
-    <>
-      <span className="half">
-        <Backdrop colour="#6b5a86" />
-        <Character id="shot" className="tal" />
-      </span>
-      <span className="half bot">
-        <Backdrop colour="#3f7a6c" />
-        <Character id="sound" className="tal" />
-      </span>
-      <span className="mic">
-        <i />
-        <i />
-        <i />
-        <i />
-        <i />
-      </span>
-    </>
-  ),
   ref: () => (
     <>
       <Backdrop dark />
@@ -302,34 +182,22 @@ const DRAWINGS: Record<ArtKind, (ingredients: Ingredients) => ReactNode> = {
       <b className="to">same style, your product</b>
     </>
   ),
-  raw: ({ clip }) => (
-    <>
-      <Still clip={clip} />
-      <span className="flat">
-        <Still clip={clip} />
-      </span>
-      <i className="wipe" />
-      <span className="cap2">raw to finished</span>
-    </>
-  ),
-};
+}
 
-/** Small vertical preview of a video style. */
-export function StyleArt({ preview }: { preview: StylePreview }) {
-  const { art, colour, seed } = preview;
-  if (preview.clip) {
-    return (
-      <span className="art">
-        <LoopClip clip={preview.clip} />
-      </span>
-    );
-  }
-  const talent = <Character id={TALENT[seed % TALENT.length]} className="tal" />;
-  const clip = FOOTAGE[(seed * 2 + Math.floor(seed / 9)) % 9];
+/** Small vertical drawing of a video style. */
+export function StyleArt({ drawing }: { drawing: Drawing }) {
+  const { art, colour, seed } = drawing
 
   return (
-    <span className={`art k-${art}`} style={{ '--c': colour }} aria-hidden="true">
-      {DRAWINGS[art]({ talent, clip })}
+    <span
+      className={`art k-${art}`}
+      style={{ "--c": colour }}
+      aria-hidden="true"
+    >
+      {DRAWINGS[art]({
+        talent: <Character id={TALENT[seed % TALENT.length]} className="tal" />,
+        clip: FOOTAGE[seed % FOOTAGE.length],
+      })}
     </span>
-  );
+  )
 }
