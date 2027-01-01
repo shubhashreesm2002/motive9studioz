@@ -1,0 +1,54 @@
+@layer components {
+  .plain {
+    max-width: 800px;
+    min-height: 70vh;
+    margin: 0 auto;
+    padding: 20px 20px 110px;
+    font-size: 18px;
+  }
+
+  .plain h1 {
+    margin: clamp(48px, 9vw, 96px) 0 14px;
+    font-size: clamp(40px, 6vw, 68px);
+  }
+
+  .plain .when {
+    color: var(--muted-foreground);
+  }
+
+  .plain h2 {
+    margin: 46px 0 10px;
+    font-size: 26px;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+
+  .plain p + p,
+  .plain ul + p,
+  .plain ul {
+    margin-top: 12px;
+  }
+
+  .plain ul {
+    padding-left: 22px;
+    list-style: disc;
+  }
+
+  .plain li + li {
+    margin-top: 8px;
+  }
+
+  .plain code {
+    padding: 2px 8px;
+    border-radius: 8px;
+    background: var(--secondary);
+    font-size: 0.85em;
+    overflow-wrap: anywhere;
+  }
+
+  .plain a {
+    text-decoration: underline;
+    font-weight: 600;
+    text-underline-offset: 3px;
+  }
+}
