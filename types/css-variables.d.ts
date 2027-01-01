@@ -1,8 +1,8 @@
-import 'react';
+import "react"
 
-declare module 'react' {
+declare module "react" {
   /** Allows CSS variables in style props. */
   interface CSSProperties {
-    [variable: `--${string}`]: string | number | undefined;
+    [variable: `--${string}`]: string | number | undefined
   }
 }

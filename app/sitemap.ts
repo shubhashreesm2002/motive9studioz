@@ -1,6 +1,8 @@
-import type { MetadataRoute } from 'next';
-import { SITE } from '@/lib/site';
+import type { MetadataRoute } from "next"
+import { SITE } from "@/lib/site"
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: SITE.url }];
+  return ["", "/terms", "/privacy", "/refunds"].map((path) => ({
+    url: `${SITE.url}${path}`,
+  }))
 }

@@ -1,139 +1,141 @@
-.films {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 90px 20px;
-  margin-top: 100px;
-}
-
-.film {
-  position: relative;
-  perspective: 1000px;
-}
-
-.film:nth-child(even) {
-  margin-top: -24px;
-}
-
-.film > .puff {
-  position: absolute;
-  width: 62%;
-  left: 19%;
-  top: 0;
-  transform: translateY(-49%);
-  transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .film:hover > .puff {
-    transform: translateY(-62%) rotate(-4deg);
-  }
-}
-
-.film button {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 9/15;
-  padding: 0;
-  border-radius: 22px;
-  overflow: hidden;
-  background: var(--k);
-  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 0.25s;
-  box-shadow: 0 20px 30px -16px rgba(60, 54, 0, 0.7);
-}
-
-.film video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.film button::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    circle at var(--mx, 50%) var(--my, 0%),
-    rgba(255, 255, 255, 0.3),
-    transparent 42%
-  );
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .film:hover button::after {
-    opacity: 1;
-  }
-}
-
-.pl {
-  position: absolute;
-  left: 10px;
-  bottom: 10px;
-  z-index: 1;
-  background: var(--y);
-  color: var(--k);
-  font-size: 14px;
-  font-weight: 700;
-  border-radius: 18px;
-  padding: 7px 13px 7px 30px;
-}
-
-.pl::before {
-  content: '';
-  position: absolute;
-  left: 13px;
-  top: 12px;
-  border-left: 10px solid var(--k);
-  border-block: 6px solid transparent;
-}
-
-.pl em {
-  font-style: normal;
-}
-
-/* The cards are too narrow for the whole label here. */
-@media (max-width: 1280px) {
-  .pl em {
-    display: none;
-  }
-}
-
-.film h3 {
-  margin-top: 14px;
-  font-size: 17px;
-}
-
-.film p {
-  color: var(--mute);
-  margin-top: 4px;
-  font-size: 15px;
-  line-height: 1.4;
-}
-
-.film .made {
-  color: var(--k);
-  font-weight: 600;
-}
-
-@media (max-width: 1080px) {
+@layer components {
   .films {
-    grid-template-columns: repeat(3, minmax(0, 200px));
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 90px 20px;
+    margin-top: 100px;
   }
+
+  .film {
+    position: relative;
+    perspective: 1000px;
+  }
+
   .film:nth-child(even) {
-    margin-top: 0;
+    margin-top: -24px;
   }
-}
 
-@media (max-width: 700px) {
-  .films {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 130px;
-    margin-top: 130px;
-    justify-content: start;
+  .film > .puff {
+    position: absolute;
+    width: 62%;
+    left: 19%;
+    top: 0;
+    transform: translateY(-49%);
+    transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .film:hover > .puff {
+      transform: translateY(-62%) rotate(-4deg);
+    }
+  }
+
+  .film button {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 9/15;
+    padding: 0;
+    border-radius: 22px;
+    overflow: hidden;
+    background: var(--foreground);
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.25s;
+    box-shadow: 0 20px 30px -16px rgba(23, 23, 23, 0.5);
+  }
+
+  .film video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .film button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle at var(--mx, 50%) var(--my, 0%),
+      rgba(255, 255, 255, 0.3),
+      transparent 42%
+    );
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .film:hover button::after {
+      opacity: 1;
+    }
+  }
+
+  .pl {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    z-index: 1;
+    background: #fff;
+    color: var(--foreground);
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 18px;
+    padding: 7px 13px 7px 30px;
+  }
+
+  .pl::before {
+    content: "";
+    position: absolute;
+    left: 13px;
+    top: 12px;
+    border-left: 10px solid var(--foreground);
+    border-block: 6px solid transparent;
+  }
+
+  .pl em {
+    font-style: normal;
+  }
+
+  /* The cards are too narrow for the whole label here. */
+  @media (max-width: 1280px) {
+    .pl em {
+      display: none;
+    }
+  }
+
+  .film h3 {
+    margin-top: 14px;
+    font-size: 17px;
+  }
+
+  .film p {
+    color: var(--muted-foreground);
+    margin-top: 4px;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .film .made {
+    color: var(--foreground);
+    font-weight: 600;
+  }
+
+  @media (max-width: 1080px) {
+    .films {
+      grid-template-columns: repeat(3, minmax(0, 200px));
+      justify-content: center;
+    }
+    .film:nth-child(even) {
+      margin-top: 0;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .films {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 130px;
+      margin-top: 130px;
+      justify-content: start;
+    }
   }
 }

@@ -1,107 +1,84 @@
-/*
+@layer components {
+  /*
  * Rules that change several sections at once, loaded after all of them (see app/page.tsx).
  * 1. Blocks that settle into place as they scroll into view: components/motion/reveal.tsx.
- * 2. On phones, films, team, styles, workflows and process steps become swipe rows.
+ * 2. On phones, films, team and the how-it-works steps become swipe rows.
  */
-.rv {
-  translate: 0 54px;
-  scale: 0.95;
-  transition:
-    translate 0.8s var(--d, 0s) cubic-bezier(0.2, 1.1, 0.3, 1),
-    scale 0.8s var(--d, 0s) cubic-bezier(0.2, 1.1, 0.3, 1),
-    background 0.3s,
-    transform 0.25s;
-}
-
-.rv.seen {
-  translate: none;
-  scale: none;
-}
-
-@media (max-width: 700px) {
-  .films,
-  .crew,
-  .house,
-  .lib,
-  .flows,
-  #steps {
-    display: grid;
-    grid-auto-flow: column;
-    grid-template-columns: none;
-    gap: 12px;
-    overflow: auto hidden;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
-    margin-inline: -20px;
-    padding-inline: 20px;
-    scroll-padding-inline: 20px;
-  }
-  .films::-webkit-scrollbar,
-  .crew::-webkit-scrollbar,
-  .house::-webkit-scrollbar,
-  .lib::-webkit-scrollbar,
-  .flows::-webkit-scrollbar,
-  #steps::-webkit-scrollbar,
-  .chips::-webkit-scrollbar {
-    display: none;
-  }
-  .films > *,
-  .crew > *,
-  .house > *,
-  .lib > *,
-  .flows > *,
-  #steps > * {
-    scroll-snap-align: start;
-  }
-  .films .rv,
-  .crew .rv,
-  .flows .rv {
-    translate: none;
-  }
-  .films {
-    grid-auto-columns: 46%;
-    gap: 14px;
-    margin-top: 0;
-    padding-top: 64px;
-  }
-  #work .head {
-    margin-bottom: 0;
-  }
-  .crew {
-    grid-template-rows: repeat(2, auto);
-    grid-auto-columns: 46%;
-  }
-  .house {
-    grid-auto-columns: 88%;
-  }
-  .house.solo {
-    grid-auto-columns: 100%;
-  }
-  .house:empty,
-  .lib:empty {
-    display: none;
-  }
-  .lib {
-    grid-template-rows: repeat(2, auto);
-    grid-auto-columns: 34%;
-    gap: 18px 10px;
-    margin-top: 26px;
-  }
-  .flows {
-    grid-auto-columns: 84%;
-  }
-}
-
-@media (max-width: 380px) {
-  .crew {
-    grid-auto-columns: 54%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce), (scripting: none) {
   .rv {
+    translate: 0 54px;
+    scale: 0.95;
+    transition:
+      translate 0.8s var(--d, 0s) cubic-bezier(0.2, 1.1, 0.3, 1),
+      scale 0.8s var(--d, 0s) cubic-bezier(0.2, 1.1, 0.3, 1),
+      background 0.3s,
+      transform 0.25s;
+  }
+
+  .rv.seen {
     translate: none;
     scale: none;
+  }
+
+  @media (max-width: 700px) {
+    .films,
+    .crew,
+    .flows {
+      display: grid;
+      grid-auto-flow: column;
+      grid-template-columns: none;
+      gap: 12px;
+      overflow: auto hidden;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+      margin-inline: -20px;
+      padding-inline: 20px;
+      padding-bottom: 4px;
+      scroll-padding-inline: 20px;
+    }
+    .films::-webkit-scrollbar,
+    .crew::-webkit-scrollbar,
+    .flows::-webkit-scrollbar {
+      display: none;
+    }
+    .films > *,
+    .crew > *,
+    .flows > * {
+      scroll-snap-align: start;
+    }
+    .films .rv,
+    .crew .rv,
+    .flows .rv {
+      translate: none;
+    }
+    .films {
+      grid-auto-columns: 46%;
+      gap: 14px;
+      margin-top: 0;
+      padding-top: 64px;
+    }
+    #work .head {
+      margin-bottom: 0;
+    }
+    .crew {
+      grid-template-rows: repeat(2, auto);
+      grid-auto-columns: 46%;
+    }
+    .flows {
+      grid-auto-columns: 84%;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .crew {
+      grid-auto-columns: 54%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce), (scripting: none) {
+    .rv {
+      translate: none;
+      scale: none;
+    }
   }
 }

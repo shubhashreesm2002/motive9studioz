@@ -1,46 +1,51 @@
-.eyes,
-.eyes span {
-  position: absolute;
-  display: block;
-  pointer-events: none;
-}
+@layer components {
+  .eyes,
+  .eyes span {
+    position: absolute;
+    display: block;
+    pointer-events: none;
+  }
 
-.eyes {
-  inset: 0;
-}
+  .eyes {
+    inset: 0;
+  }
 
-.eyes .lens {
-  overflow: hidden;
-  border-radius: 50%;
-}
+  .eyes .lens {
+    overflow: hidden;
+    border-radius: 50%;
+  }
 
-/* --look-x and --look-y go from -1 to 1 and are set in eye-contact.ts. */
-.eyes .eye {
-  transform: translate(calc(var(--look-x, 0) * 46%), calc(var(--look-y, 0) * 26%));
-  transition: transform 0.18s ease-out;
-}
+  /* --look-x and --look-y go from -1 to 1 and are set in eye-contact.ts. */
+  .eyes .eye {
+    transform: translate(
+      calc(var(--look-x, 0) * 46%),
+      calc(var(--look-y, 0) * 26%)
+    );
+    transition: transform 0.18s ease-out;
+  }
 
-.eyes .lid {
-  inset: 0;
-  background: center / 100% 100% no-repeat;
-}
+  .eyes .lid {
+    inset: 0;
+    background: center / 100% 100% no-repeat;
+  }
 
-.eyes-direction .lid {
-  background-image: url('/assets/team/eye/direction.webp');
-}
+  .eyes-direction .lid {
+    background-image: url("/assets/team/eye/direction.webp");
+  }
 
-.eyes-shot .lid {
-  background-image: url('/assets/team/eye/shot.webp');
-}
+  .eyes-shot .lid {
+    background-image: url("/assets/team/eye/shot.webp");
+  }
 
-.eyes-pacing .lid {
-  background-image: url('/assets/team/eye/pacing.webp');
-}
+  .eyes-pacing .lid {
+    background-image: url("/assets/team/eye/pacing.webp");
+  }
 
-.eyes-sound .lid {
-  background-image: url('/assets/team/eye/sound.webp');
-}
+  .eyes-sound .lid {
+    background-image: url("/assets/team/eye/sound.webp");
+  }
 
-.eyes-check .lid {
-  background-image: url('/assets/team/eye/check.webp');
+  .eyes-check .lid {
+    background-image: url("/assets/team/eye/check.webp");
+  }
 }

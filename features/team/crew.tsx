@@ -1,20 +1,19 @@
-'use client';
+"use client"
 
-import { useState } from 'react';
-import { Character } from '@/components/character';
-import { ChooseButton } from '@/components/enquiry/choose-button';
-import { WANTS_EDITING } from '@/components/enquiry/enquiry-provider';
-import { Reveal } from '@/components/motion/reveal';
-import { track } from '@/lib/analytics';
-import { JOBS, type Job, type JobId } from '@/lib/content/jobs';
+import { useState } from "react"
+import { Character } from "@/components/character"
+import { Reveal } from "@/components/motion/reveal"
+import { ButtonLink } from "@/components/tracked-link"
+import { track } from "@/lib/analytics"
+import { JOBS, type Job, type JobId } from "@/lib/content/jobs"
 
 /** A card for each job. One at a time can be open to show what the job does. */
 export function Crew() {
-  const [openId, setOpenId] = useState<JobId | null>(null);
+  const [openId, setOpenId] = useState<JobId | null>(null)
 
   function toggle(job: Job) {
-    setOpenId(job.id === openId ? null : job.id);
-    track('job_click', job.name);
+    setOpenId(job.id === openId ? null : job.id)
+    track("job_click", job.name)
   }
 
   return (
@@ -23,10 +22,10 @@ export function Crew() {
         <Reveal
           as="button"
           key={job.id}
-          className={job.id === openId ? 'ag on' : 'ag'}
+          className={job.id === openId ? "ag on" : "ag"}
           index={i}
           tilt={12}
-          style={{ '--c': job.colour }}
+          style={{ "--c": job.colour }}
           aria-pressed={job.id === openId}
           onClick={() => toggle(job)}
         >
@@ -46,13 +45,13 @@ export function Crew() {
       <Reveal as="div" className="ag you" index={JOBS.length} tilt={12}>
         <b>And you.</b>
         <p>
-          You approve the direction and style before we edit, and nothing is posted without your
-          yes.
+          You approve the plan before a long render, and nothing that costs
+          money starts without your yes.
         </p>
-        <ChooseButton look="dark" choice={{ want: WANTS_EDITING }}>
-          Start a video
-        </ChooseButton>
+        <ButtonLink className="self-start" href="#pricing" trackAs="cta_team">
+          See the price
+        </ButtonLink>
       </Reveal>
     </div>
-  );
+  )
 }

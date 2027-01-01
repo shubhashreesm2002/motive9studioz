@@ -1,23 +1,44 @@
-import Image from 'next/image';
-import type { ReactNode } from 'react';
-import { LoopClip } from '@/components/loop-clip';
-import { EXAMPLE_SKILL } from './packs';
+import Image from "next/image"
+import type { ReactNode } from "react"
+import { LoopClip } from "@/components/loop-clip"
+import { EXAMPLE_SKILL } from "./packs"
 
 /** The bag as a file icon. */
 const Bag = () => (
-  <Image className="bag" src="/assets/pack/pack-2.webp" alt="" width={1024} height={1024} />
-);
+  <Image
+    className="bag"
+    src="/assets/pack/pack-2.webp"
+    alt=""
+    width={1024}
+    height={1024}
+  />
+)
 
 const ClaudeMark = () => (
-  <Image className="mark" src="/assets/tools/claude.svg" alt="" width={96} height={96} />
-);
+  <Image
+    className="mark"
+    src="/assets/tools/claude.svg"
+    alt=""
+    width={96}
+    height={96}
+  />
+)
 
-const ZIP_CONTENTS = ['Skill for Claude', 'Styles and templates', 'Six job guides', 'User guide'];
-const ADDED_SKILLS = [EXAMPLE_SKILL, 'studio-master-ugc', 'studio-master-talking-head'];
+const ZIP_CONTENTS = [
+  "Skill for Claude",
+  "Styles and templates",
+  "Six job guides",
+  "Installer",
+]
+const ADDED_SKILLS = [
+  EXAMPLE_SKILL,
+  "studio-master-inkrove",
+  "studio-master-hushtype",
+]
 
 /** One screen per entry of PACK_STEPS, under its name. */
 const SCREENS: Record<string, ReactNode> = {
-  'Open the ZIP': (
+  "Download the ZIP": (
     <>
       <p className="bar">Downloads</p>
       <div className="file">
@@ -38,7 +59,7 @@ const SCREENS: Record<string, ReactNode> = {
       </ul>
     </>
   ),
-  'Add it to Claude once': (
+  "Install it once": (
     <>
       <p className="bar">
         <ClaudeMark />
@@ -48,7 +69,7 @@ const SCREENS: Record<string, ReactNode> = {
         <Bag />
         <span>
           <b>{EXAMPLE_SKILL}.zip</b>
-          Skill added
+          Installed
         </span>
       </div>
       <p className="label">Your skills</p>
@@ -62,17 +83,18 @@ const SCREENS: Record<string, ReactNode> = {
       </ul>
     </>
   ),
-  'Call the skill and send your script': (
+  "Ask for your video": (
     <>
       <p className="ask">
-        use <em>/{EXAMPLE_SKILL}</em> and create a 25 second video for the script below
+        use <em>/{EXAMPLE_SKILL}</em> on my clip. Gold Stage style, and keep my
+        words
       </p>
       <p className="reply">
         <ClaudeMark />
         Plan approved. Here is your video.
       </p>
       <div className="result">
-        <LoopClip clip="kebabz" />
+        <LoopClip clip="styles/gold-stage" />
       </div>
       <p className="composer">
         How can I help you today?
@@ -80,7 +102,7 @@ const SCREENS: Record<string, ReactNode> = {
       </p>
     </>
   ),
-};
+}
 
 /** Phone that shows one step of using a skill pack. The text beside it says the same. */
 export function PackScreen({ step }: { step: string }) {
@@ -88,5 +110,5 @@ export function PackScreen({ step }: { step: string }) {
     <div className="mock" aria-hidden="true">
       <div>{SCREENS[step]}</div>
     </div>
-  );
+  )
 }

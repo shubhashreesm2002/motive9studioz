@@ -1,30 +1,50 @@
-import { LogoMark } from '@/components/ui/logo-mark';
-import { SITE } from '@/lib/site';
-import './site-footer.css';
+import Link from "next/link"
+
+import { LogoMark } from "@/components/logo-mark"
+import { Separator } from "@/components/ui/separator"
+import { SITE } from "@/lib/site"
+
+const LINKS = [
+  { href: "/#packs", label: "Packs" },
+  { href: "/#pricing", label: "Pricing" },
+  { href: "/#work", label: "Done for you" },
+  { href: "/terms", label: "Terms" },
+  { href: "/privacy", label: "Privacy" },
+  { href: "/refunds", label: "Refunds" },
+  { href: `mailto:${SITE.email}`, label: "Email" },
+  { href: SITE.instagram, label: "Instagram" },
+  { href: SITE.motive9, label: "Motive9" },
+]
 
 export function SiteFooter() {
   return (
-    <footer>
-      <div className="fl">
-        <LogoMark />
-        <p>
-          Studio Master by Motive9
-          <br />
-          Karnataka, India. Serving Bengaluru and overseas.
-        </p>
+    <footer className="flex flex-col gap-6 bg-secondary px-(--g) pt-10 pb-9 text-[15px]">
+      <div className="flex flex-wrap items-center justify-between gap-6">
+        <div className="flex items-center gap-5">
+          <LogoMark className="w-24 shrink-0" />
+          <p>
+            Studio Master by Motive9
+            <br />
+            Karnataka, India. Serving Bengaluru and overseas.
+          </p>
+        </div>
+        <nav aria-label="Footer" className="flex flex-wrap gap-x-5">
+          {LINKS.map(({ href, label }) => (
+            <Link
+              key={href}
+              href={href}
+              className="flex min-h-11 min-w-11 items-center font-semibold transition-colors hover:text-muted-foreground"
+            >
+              {label}
+            </Link>
+          ))}
+        </nav>
       </div>
-      <nav aria-label="Footer">
-        <a href="#work">Work</a>
-        <a href="#styles">Divisions</a>
-        <a href="#workflows">Skill packs</a>
-        <a href="#how">How it works</a>
-        <a href="#faq">FAQ</a>
-        <a href={`mailto:${SITE.email}`}>Email</a>
-        <a href={SITE.instagram}>Instagram</a>
-        <a href={SITE.motive9}>Motive9</a>
-      </nav>
-      <div className="line" />
-      <p className="copy">© 2026 Motive9. All rights reserved.</p>
+      <Separator />
+      <p className="text-muted-foreground">
+        © 2026 Motive9. All rights reserved. Claude is a trademark of Anthropic,
+        which does not make or endorse Studio Master.
+      </p>
     </footer>
-  );
+  )
 }

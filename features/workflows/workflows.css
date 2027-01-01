@@ -1,132 +1,58 @@
-.flows {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-}
-
-.fl3 {
-  background: var(--pale);
-  border-radius: 36px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-.fl3 .top {
-  height: 452px;
-  background: var(--c);
-  position: relative;
-  overflow: hidden;
-}
-
-.fl3 .top .puff {
-  position: absolute;
-  width: 200px;
-  right: -34px;
-  bottom: -14px;
-  z-index: 2;
-  filter: drop-shadow(0 14px 12px rgba(0, 0, 0, 0.35));
-}
-
-.fl3 > div:last-child {
-  padding: 26px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.fl3 p {
-  overflow-wrap: anywhere;
-  color: var(--mute);
-  margin-top: 10px;
-}
-
-.needs {
-  margin-top: 52px;
-  font-size: clamp(24px, 2.4vw, 32px);
-}
-
-.caps {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px 34px;
-  margin-top: 24px;
-  font-weight: 600;
-}
-
-.caps li {
-  padding-left: 36px;
-  position: relative;
-}
-
-.caps li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 1px;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--k);
-}
-
-.caps li::after {
-  content: '';
-  position: absolute;
-  left: 8px;
-  top: 6px;
-  width: 6px;
-  height: 10px;
-  border-style: solid;
-  border-color: #fff21a;
-  border-width: 0 3px 3px 0;
-  transform: rotate(42deg);
-}
-
-@media (max-width: 1080px) {
+@layer components {
   .flows {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
   }
-}
 
-/* Three cards in two columns: the last one closes the row. */
-@media (min-width: 701px) and (max-width: 1080px) {
-  .fl3:last-child {
-    grid-column: 1/-1;
-  }
-  .fl3:last-child .mock {
-    left: calc(50% - 150px);
-  }
-  .fl3:last-child .top .puff {
-    right: calc(50% - 230px);
-  }
-}
-
-@media (max-width: 899px) {
-  .caps {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-@media (max-width: 620px) {
-  .flows,
-  .caps {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 700px) {
-  .fl3 {
-    border-radius: 30px;
-  }
   .fl3 .top {
-    height: 420px;
+    height: 452px;
+    background: var(--c);
+    position: relative;
+    overflow: hidden;
   }
+
   .fl3 .top .puff {
-    width: 164px;
-    right: -36px;
+    position: absolute;
+    width: 200px;
+    right: -34px;
+    bottom: -14px;
+    z-index: 2;
+    filter: drop-shadow(0 14px 12px rgba(0, 0, 0, 0.35));
   }
-  .fl3 > div:last-child {
-    padding: 22px;
+
+  @media (max-width: 1080px) {
+    .flows {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* Three cards in two columns: the last one closes the row. */
+  @media (min-width: 701px) and (max-width: 1080px) {
+    .fl3:last-child {
+      grid-column: 1/-1;
+    }
+    .fl3:last-child .mock {
+      left: calc(50% - 150px);
+    }
+    .fl3:last-child .top .puff {
+      right: calc(50% - 230px);
+    }
+  }
+
+  @media (max-width: 620px) {
+    .flows {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 700px) {
+    .fl3 .top {
+      height: 420px;
+    }
+    .fl3 .top .puff {
+      width: 164px;
+      right: -36px;
+    }
   }
 }
