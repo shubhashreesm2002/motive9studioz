@@ -16,6 +16,8 @@ import {
 } from "@/components/ui/sheet"
 import { cn } from "@/lib/utils"
 
+import { SignIn } from "./sign-in"
+
 const LINKS = [
   { id: "parts", label: "Not a template" },
   { id: "packs", label: "Packs" },
@@ -75,14 +77,17 @@ export function SiteHeader() {
           </a>
         ))}
       </nav>
-      <ButtonLink
-        href="#pricing"
-        trackAs="cta_nav"
-        size="lg"
-        className="ml-auto justify-self-end px-5 text-base"
-      >
-        Get the packs
-      </ButtonLink>
+      <div className="ml-auto flex items-center gap-2 justify-self-end">
+        <SignIn className="max-lg:hidden" />
+        <ButtonLink
+          href="#pricing"
+          trackAs="cta_nav"
+          size="lg"
+          className="px-5 text-base"
+        >
+          Get the packs
+        </ButtonLink>
+      </div>
       <Sheet>
         <SheetTrigger
           render={
@@ -111,6 +116,9 @@ export function SiteHeader() {
               </SheetClose>
             ))}
           </nav>
+          <div className="px-6 pt-2">
+            <SignIn />
+          </div>
         </SheetContent>
       </Sheet>
     </header>
