@@ -44,7 +44,7 @@ const STRUCTURED_DATA = {
         priceCurrency: "USD",
         lowPrice: PRICES.one,
         highPrice: PRICES.all,
-        offerCount: PACKS.length + 1,
+        offerCount: PACKS.length * 2 + 1,
       },
     },
     {

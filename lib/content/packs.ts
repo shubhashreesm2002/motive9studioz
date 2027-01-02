@@ -2,7 +2,7 @@ import type { ClipName } from "./films"
 import type { JobId } from "./jobs"
 
 /** US dollars. Shown on the page only: the amount charged is the one set on the Dodo product. */
-export const PRICES = { all: 59, one: 29 }
+export const PRICES = { all: 59, oneWithEditor: 39, one: 29 }
 
 /** The drawings in components/style-art. */
 export type DrawingKind =
@@ -204,6 +204,10 @@ export const PACKS: Pack[] = [
   },
 ]
 
-/** What can be bought: every pack together, or one of them. */
+/** The product id of one pack sold together with the video editor. */
+export const withEditor = (id: string) => `${id}-editor`
+
+/** What can be bought: every pack with the editor, or one pack with or without it. */
 export const isProduct = (id: unknown): id is string =>
-  id === "all" || PACKS.some((pack) => pack.id === id)
+  id === "all" ||
+  PACKS.some((pack) => id === pack.id || id === withEditor(pack.id))

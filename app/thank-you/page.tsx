@@ -52,6 +52,17 @@ export default async function ThankYouPage({
         </li>
         <li>Restart Claude Code and ask for your first video.</li>
       </ul>
+      <h2>If your order includes the editor</h2>
+      <ul>
+        <li>
+          Find your licence key in the email from Dodo Payments. The editor’s
+          address is in the same email.
+        </li>
+        <li>
+          Open that address in Chrome or Edge, enter the key and press Unlock.
+          One key works in up to 3 browsers.
+        </li>
+      </ul>
       <p>
         No email after an hour, or a pack that will not install? Write to {help}{" "}
         with the address you paid with.

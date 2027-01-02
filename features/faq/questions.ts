@@ -7,12 +7,21 @@ export const QUESTION_GROUPS = [
       {
         question: "Is this an app, or a template?",
         answer:
-          "Neither. A skill pack is a set of instructions, styles and scripts that Claude Code follows. You bring the clip, the script and the voice, and it builds the video around them.",
+          "Neither. A skill pack is a set of instructions, styles and scripts that Claude Code follows. You bring the clip, the script and the voice, and it builds the video around them. Two of the offers also include a video editor that opens in your browser.",
+      },
+      {
+        question: "What does the editor do?",
+        answer:
+          "You add a talking clip and pick a style, and it cuts the pauses and adds captions, big words and zooms. Each of them is a layer on a timeline that you can change before you export. Its styles are simpler versions of the ones in the packs. It works best in Chrome or Edge on a computer, with clips under 3 minutes.",
+      },
+      {
+        question: "How do I open the editor?",
+        answer: `Dodo Payments emails you a licence key with the editor’s address. Enter the key once in each browser you use, up to 3. The $${PRICES.one} skills-only pack has no key.`,
       },
       {
         question: "How do I get it after I pay?",
         answer:
-          "Dodo Payments takes the payment and emails you the download link. Check the spam folder if it is not there after a few minutes, then write to us.",
+          "Dodo Payments takes the payment and emails you the download link, and a licence key if you bought the editor. Check the spam folder if it is not there after a few minutes, then write to us.",
       },
       {
         question: "Does it work on a Mac, or in Codex and Cursor?",
@@ -46,7 +55,7 @@ export const QUESTION_GROUPS = [
       },
       {
         question: "Should I buy one pack or all eight?",
-        answer: `If you only make one kind of video, one pack is enough. Two packs bought separately cost $${PRICES.one * 2} and all eight cost $${PRICES.all}, so take the full set if you want a second one. We do not take a single pack off the price later.`,
+        answer: `If you only make one kind of video, one pack is enough. Two packs without the editor cost $${PRICES.one * 2}, and all eight with the editor cost $${PRICES.all}, so take the full set if you want a second one. We do not take a single pack off the price later.`,
       },
     ],
   },

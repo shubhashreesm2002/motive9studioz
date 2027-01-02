@@ -47,6 +47,6 @@ A section never imports from another section, and `components/` and `lib/` never
 
 **Add a film:** put the video in `public/assets/work/` and add it to `FilmId` and `FILMS` in `lib/content/films.ts`.
 
-**Payments:** the buy buttons post to `app/api/checkout`, which opens a Dodo Payments checkout. Copy `.env.example` to `.env.local` and fill in the key and the nine product ids. Without them, buyers see `/checkout-problem` and nothing is charged. Dodo emails the files, so this site stores nothing. The price a buyer pays is the one on the Dodo product: change it there and in `PRICES` in `lib/content/packs.ts` together. Never put test keys on the public site, because test cards are public.
+**Payments:** the buy buttons post to `app/api/checkout`, which opens a Dodo Payments checkout. Copy `.env.example` to `.env.local` and fill in the key and the 17 product ids: all packs + editor, and each pack with and without the editor. The products with the editor also need a licence key in Dodo, as the editor’s own README explains. Without them, buyers see `/checkout-problem` and nothing is charged. Dodo emails the files, so this site stores nothing. The price a buyer pays is the one on the Dodo product: change it there and in `PRICES` in `lib/content/packs.ts` together. Never put test keys on the public site, because test cards are public.
 
 **Events:** button clicks, checkout starts and form events are pushed to `window.dataLayer`. No analytics tool reads them yet.

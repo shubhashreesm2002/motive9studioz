@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <>
-      <PlainPage title="Terms and licence" updated="31 December 2026">
+      <PlainPage title="Terms and licence" updated="1 January 2027">
         <p>
           These terms cover the Studio Master skill packs sold by Motive9,
           Karnataka, India. By buying a pack you agree to them. Editing work we
@@ -29,6 +29,11 @@ export default function TermsPage() {
           Claude Code on Windows.
         </p>
         <p>
+          Offers that say “+ editor” also include a licence key for our video
+          editor, which runs in your browser. One key works in up to 3 browsers.
+          The skills-only offer does not include it.
+        </p>
+        <p>
           Not included: a Claude plan, a computer that can render video, stock
           footage, and credits for outside AI tools that some styles use.
         </p>
@@ -37,7 +42,7 @@ export default function TermsPage() {
         <p>
           Dodo Payments sells the packs as our merchant of record. It takes the
           payment, adds any tax due, sends the invoice and emails your download
-          link. Its own terms apply to the payment.
+          link and any licence key. Its own terms apply to the payment.
         </p>
 
         <h2>What you may do</h2>
@@ -55,6 +60,7 @@ export default function TermsPage() {
             Resell, share, publish or give away the pack or changed copies of
             it.
           </li>
+          <li>Share your licence key for the editor.</li>
           <li>
             Let other people download it from you. Each person who uses it needs
             their own copy.

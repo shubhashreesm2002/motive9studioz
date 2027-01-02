@@ -9,7 +9,7 @@ export async function createCheckout(
   product: string,
   siteUrl: string
 ): Promise<string> {
-  const setting = `DODO_PRODUCT_${product.toUpperCase()}`
+  const setting = `DODO_PRODUCT_${product.toUpperCase().replace("-", "_")}`
   const key = process.env.DODO_PAYMENTS_API_KEY
   const productId = process.env[setting]
   if (!key || !productId)

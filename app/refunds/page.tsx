@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function RefundsPage() {
   return (
     <>
-      <PlainPage title="Refunds and cancellation" updated="31 December 2026">
+      <PlainPage title="Refunds and cancellation" updated="1 January 2027">
         <p>
           Skill packs are digital files that you keep, so sales are final. We do
           not refund a pack because you changed your mind, bought the wrong one
@@ -30,8 +30,9 @@ export default function RefundsPage() {
           </li>
           <li>
             <b>Technical fault on our side.</b> You paid but could not get the
-            files, the files are damaged, or the pack does not install on a PC
-            that meets the listed needs, and we cannot put it right.
+            files, the files are damaged, the pack does not install on a PC that
+            meets the listed needs, or your licence key does not open the
+            editor, and we cannot put it right.
           </li>
         </ul>
 
@@ -41,7 +42,8 @@ export default function RefundsPage() {
           days of paying. Send the email address you paid with, the payment ID
           from your receipt and, for a fault, a screenshot. We try to fix a
           fault first. An approved refund goes back to the way you paid, through
-          Dodo Payments, and the download link then stops working.
+          Dodo Payments, and the download link and any licence key then stop
+          working.
         </p>
 
         <h2>Cancelling</h2>
